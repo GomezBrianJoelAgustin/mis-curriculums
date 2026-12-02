@@ -12,6 +12,7 @@ const cvs = [
     file: '/cvs/CV_Agustin_Gomez_Repositor.pdf',
     icon: '▤',
     tag: 'Operativo',
+    type: 'PDF',
   },
   {
     id: 'oficina',
@@ -23,6 +24,31 @@ const cvs = [
     file: '/cvs/CV_Agustin_Gomez_Oficina_Termas.pdf',
     icon: '▣',
     tag: 'Administrativo',
+    type: 'PDF',
+  },
+  {
+    id: 'programacion',
+    number: '03',
+    title: 'Programación',
+    subtitle: 'Desarrollo · Código · Software',
+    description:
+      'Perfil orientado al desarrollo de software, resolución de problemas y trabajo con código.',
+    file: '/cvs/CV_Programación.png',
+    icon: '▦',
+    tag: 'Tecnología',
+    type: 'PNG',
+  },
+  {
+    id: 'general',
+    number: '04',
+    title: 'General',
+    subtitle: 'Perfil integral · Trayectoria · Habilidades',
+    description:
+      'Currículum general con un resumen completo de mi trayectoria, habilidades y experiencia.',
+    file: '/cvs/CV_Agustin_Gomez.pdf',
+    icon: '▥',
+    tag: 'General',
+    type: 'PDF',
   },
 ];
 
@@ -53,17 +79,17 @@ function App() {
       <section className="cv-section" aria-labelledby="cv-heading">
         <div className="section-heading">
           <div>
-            <p className="section-kicker">ARCHIVOS PDF</p>
+            <p className="section-kicker">ARCHIVOS</p>
             <h2 id="cv-heading">Mis currículums</h2>
           </div>
-          <span className="file-count">02 DOCUMENTOS</span>
+            <span className="file-count">04 DOCUMENTOS</span>
         </div>
 
         <div className="cv-grid">
           {cvs.map((cv) => (
             <article className="cv-card" key={cv.id}>
               <div className="card-top">
-                <span className="card-number">{cv.number} / PDF</span>
+                <span className="card-number">{cv.number} / {cv.type}</span>
                 <span className="card-icon" aria-hidden="true">{cv.icon}</span>
               </div>
               <div className="card-content">
@@ -74,7 +100,7 @@ function App() {
               </div>
               <div className="card-actions">
                 <a className="download-button" href={cv.file} download>
-                  <span>Descargar PDF</span>
+                  <span>Descargar {cv.type}</span>
                   <span aria-hidden="true">↓</span>
                 </a>
                 <a className="preview-link" href={cv.file} target="_blank" rel="noreferrer">
